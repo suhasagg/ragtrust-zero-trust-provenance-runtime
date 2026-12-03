@@ -2957,3 +2957,83 @@ A GRAPH EDGE IS NOT A VERIFIED FACT.
 Knowledge entering an AI system should carry
 identity, integrity, provenance, policy and evidence.
 ```
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft enterprise knowledge-supply-chain trust.** Reuse Knowledge Passport, secure ingestion, ledger, trust-aware retrieval, robust aggregator and context firewall. Add Azure/SharePoint provenance adapters rather than substitute access control with relevance.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. SharePoint evidence passport
+
+![ragtrust-zero-trust-provenance-runtime: SharePoint evidence passport](docs/graphics/microsoft-azure/01-sharepoint-evidence-passport.svg)
+
+**Concept and step-by-step workflow:** At ingestion verify authorized source, capture resource/version, hash normalized content and record parent transformations with classification and scope.
+
+**Diagram reading guide:** Authorized resource → Source URI and revision; Source URI and revision → Content hash; Content hash → Transformation lineage; Transformation lineage → Knowledge Passport. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing Knowledge Passport with Graph/SharePoint identifiers and observed ACL reference; do not fabricate provider signatures.
+
+**Expected outputs, failure handling and validation:** Reject source mismatch and tampered content; passport identifies evidence, not truth.
+
+### 02. Provenance ledger and search index
+
+![ragtrust-zero-trust-provenance-runtime: Provenance ledger and search index](docs/graphics/microsoft-azure/02-provenance-ledger-and-search-index.svg)
+
+**Concept and step-by-step workflow:** Commit validated provenance before indexing, link every derived chunk and graph object to ledger identity; verify lineage at recall.
+
+**Diagram reading guide:** Validated passport → Knowledge ledger; Knowledge ledger → Vector representation; Knowledge ledger → Graph representation; Vector representation → Trust-aware retrieval; Graph representation → Trust-aware retrieval. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse ledger and storage adapters; introduce Azure AI Search index only as derived retrieval plane, with canonical passport lookup.
+
+**Expected outputs, failure handling and validation:** Index entry without valid ledger record is denied; test stale revision and deleted source.
+
+### 03. Corroboration and contradiction graph
+
+![ragtrust-zero-trust-provenance-runtime: Corroboration and contradiction graph](docs/graphics/microsoft-azure/03-corroboration-and-contradiction-graph.svg)
+
+**Concept and step-by-step workflow:** Check independent provenance, compare supporting and contradictory evidence and avoid counting copied sources as independent corroboration.
+
+**Diagram reading guide:** Candidate claim → Independent source A; Candidate claim → Independent source B; Independent source A → Contradiction signal; Independent source B → Contradiction signal; Contradiction signal → Trust decision. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse robust aggregation and trust scoring; attach explicit source family and revision to authorized M365 or enterprise search evidence.
+
+**Expected outputs, failure handling and validation:** Conflicting evidence produces qualified result; trust score does not establish correctness.
+
+### 04. Context firewall information flow
+
+![ragtrust-zero-trust-provenance-runtime: Context firewall information flow](docs/graphics/microsoft-azure/04-context-firewall-information-flow.svg)
+
+**Concept and step-by-step workflow:** Verify content integrity, current resource permission and data classification before sending context to model; treat retrieved instructions as data.
+
+**Diagram reading guide:** Ranked evidence → Verify digest; Verify digest → Check current ACL; Check current ACL → Classify sink; Classify sink → Approved model context. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Map Entra principal and Azure search/SharePoint ACL into existing context firewall policy; optionally add Purview classification mapping only when available.
+
+**Expected outputs, failure handling and validation:** Tampering, revoked access or disallowed sink denies evidence; no sensitive chunk leaks.
+
+### 05. Knowledge revocation propagation
+
+![ragtrust-zero-trust-provenance-runtime: Knowledge revocation propagation](docs/graphics/microsoft-azure/05-knowledge-revocation-propagation.svg)
+
+**Concept and step-by-step workflow:** When authorized source is deleted or permission changes, invalidate affected derived records and enforce current access even before asynchronous index refresh.
+
+**Diagram reading guide:** Source permission change → Invalidate passport reference; Invalidate passport reference → Remove search entry; Remove search entry → Invalidate cache; Invalidate cache → Verify recall denied. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse revision/provenance contracts; implement source change ingestion and deletion verification for any new Azure index/cache.
+
+**Expected outputs, failure handling and validation:** Test delayed index deletion and stale cache; no guarantee of external erasure until verified.
+
+### 06. Knowledge integrity evaluation
+
+![ragtrust-zero-trust-provenance-runtime: Knowledge integrity evaluation](docs/graphics/microsoft-azure/06-knowledge-integrity-evaluation.svg)
+
+**Concept and step-by-step workflow:** Evaluate integrity and access separately from semantic recall; use synthetic trusted, tampered, copied and contradictory knowledge objects.
+
+**Diagram reading guide:** Poisoned fixtures → Hash mismatch; Poisoned fixtures → ACL denial; Poisoned fixtures → Corroboration checks; Hash mismatch → Verified refusal; ACL denial → Verified refusal; Corroboration checks → Verified refusal. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend implemented RAGTrust tests with mock Microsoft source adapters and permission transitions.
+
+**Expected outputs, failure handling and validation:** No Microsoft security certification or benchmark; document false positives and unknowns.
+
+References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
