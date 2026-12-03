@@ -3037,3 +3037,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No Microsoft security certification or benchmark; document false positives and unknowns.
 
 References: [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Media asset knowledge integrity and release provenance.** Reuse Knowledge Passport, secure ingestion, ledger, trust-aware retrieval, robust aggregation and context firewall. Asset rights and integrity are separate from relevance.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Media knowledge passport
+
+![ragtrust-zero-trust-provenance-runtime: Media knowledge passport](docs/graphics/netflix/01-media-knowledge-passport.svg)
+
+**Concept and step-by-step architecture:** Verify input manifest and content digest, retain source version and record transformation identity for extracted frames and transcripts. A valid checksum establishes integrity, not rights or factual correctness.
+
+**Diagram reading guide:** Authorized media manifest → Object checksum; Authorized media manifest → Technical metadata; Object checksum → Transformation lineage; Technical metadata → Transformation lineage; Transformation lineage → Knowledge passport. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend Knowledge Passport with asset version, timecode, parent digest and processing-tool version. Add optional media probe adapter outside existing knowledge ledger.
+
+**Expected outputs, failure handling and validation:** Reject mismatched digest or missing parent; no fabricated provider signatures.
+
+### 02. Derivative chain verification
+
+![ragtrust-zero-trust-provenance-runtime: Derivative chain verification](docs/graphics/netflix/02-derivative-chain-verification.svg)
+
+**Concept and step-by-step architecture:** Link every derived representation to master and tool configuration, validate digest and lineage before indexing; preserve independent source permission.
+
+**Diagram reading guide:** Master asset passport → Frame extraction; Master asset passport → Transcript extraction; Frame extraction → Derived passports; Transcript extraction → Derived passports; Derived passports → Ledger verification. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse secure ingestion and knowledge ledger; add typed transformation edges and source-time alignment for derived media evidence.
+
+**Expected outputs, failure handling and validation:** Test tampered frame, incorrect timestamp and missing parent; deny unsupported derivative.
+
+### 03. Embargo-aware context firewall
+
+![ragtrust-zero-trust-provenance-runtime: Embargo-aware context firewall](docs/graphics/netflix/03-embargo-aware-context-firewall.svg)
+
+**Concept and step-by-step architecture:** Check retrieved record integrity, current asset access and intended destination before placing evidence in model context. Do not treat retrieved dialogue or editorial note as authority.
+
+**Diagram reading guide:** Ranked shot evidence → Integrity verification; Integrity verification → Current asset ACL; Current asset ACL → Embargo and sink policy; Embargo and sink policy → Allowed context. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend context firewall with production scope, embargo timestamp and approved destination label; keep identity and rights policy independent from trust score.
+
+**Expected outputs, failure handling and validation:** Expired grant or unapproved sink denies; test indirect injection and leaked spoiler.
+
+### 04. Conflicting production facts
+
+![ragtrust-zero-trust-provenance-runtime: Conflicting production facts](docs/graphics/netflix/04-conflicting-production-facts.svg)
+
+**Concept and step-by-step architecture:** Compare source revisions and provenance, distinguish independent evidence from copied notes and preserve contradictions. Prefer authoritative current record only when documented.
+
+**Diagram reading guide:** Candidate production fact → Master metadata; Candidate production fact → Independent review record; Master metadata → Contradiction and lineage check; Independent review record → Contradiction and lineage check; Contradiction and lineage check → Qualified result. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse robust aggregator and trust-aware retrieval; introduce source-family and master-version fields for fictional production records.
+
+**Expected outputs, failure handling and validation:** Conflicting evidence yields qualified result; integrity does not guarantee truth.
+
+### 05. Source withdrawal propagation
+
+![ragtrust-zero-trust-provenance-runtime: Source withdrawal propagation](docs/graphics/netflix/05-source-withdrawal-propagation.svg)
+
+**Concept and step-by-step architecture:** Enforce current authorization immediately, locate descendants and remove supported derived records; verify retrieval cannot return withdrawn evidence.
+
+**Diagram reading guide:** Asset access revoked → Invalidate passport references; Invalidate passport references → Remove derived index entries; Remove derived index entries → Invalidate cache; Invalidate cache → Verify denial. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse revision and deletion semantics; add derivative dependency index and explicit external-storage deletion hooks if implemented.
+
+**Expected outputs, failure handling and validation:** Test stale index and delayed deletion; document backup retention limitations.
+
+### 06. Media trust regression
+
+![ragtrust-zero-trust-provenance-runtime: Media trust regression](docs/graphics/netflix/06-media-trust-regression.svg)
+
+**Concept and step-by-step architecture:** Replay known authentic, altered and unauthorized records, evaluate integrity, permission and corroboration independently from retrieval relevance.
+
+**Diagram reading guide:** Synthetic assets → Tampering cases; Synthetic assets → Embargo violations; Synthetic assets → Copied evidence cases; Tampering cases → Verified refusal report; Embargo violations → Verified refusal report; Copied evidence cases → Verified refusal report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend current tests with fake media manifests and content hashes; preserve existing general knowledge pipeline.
+
+**Expected outputs, failure handling and validation:** No Netflix certification or live asset-system integration.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/scaling-camera-file-processing-at-netflix-6dab2b1e80be). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
